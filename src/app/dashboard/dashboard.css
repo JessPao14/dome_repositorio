@@ -1,0 +1,23 @@
+.monitor-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.monitor-table th, .monitor-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.monitor-table th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+.status-ok {
+  color: rgba(6, 0, 128, 0.993);
+}
+
+.status-error {
+  color: red;
+}

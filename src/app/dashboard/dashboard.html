@@ -1,0 +1,59 @@
+<div class="p-4 d-flex container mx-auto p-4">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">1. Verificación de la API (JSONPlaceholder)</h2>
+
+    <div *ngIf="users$ | async as users; else loading">
+        <p class="text-gray-700">Petición exitosa. Se recibieron <strong>{{ users.length }}</strong> usuarios.</p>
+
+        <h4 class="mt-4 font-semibold text-gray-700">Muestra de datos (3 primeros logs):</h4>
+        <ul class="list-disc list-inside ml-4">
+            <li *ngFor="let user of (users$ | async) | slice:0:3" class="text-sm text-gray-600">
+                <strong>{{ user.name }}</strong> - {{ user.email }}
+            </li>
+        </ul>
+    </div>
+    
+    <ng-template #loading>
+        <p class="text-gray-500">Cargando datos de la API...</p>
+    </ng-template>
+</div>
+
+<hr class="my-8 border-gray-300">
+  
+<div class="p-4 d-flex container mx-auto p-4">
+
+    <h2>2. Historial de Solicitudes Monitoreadas</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>ESTADO</th>
+      <th>METODO</th>
+      <th>URL</th>
+      <th>DURACION (MS)</th>
+      <th>FECHA</th>
+      <th>ERROR</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let s of solicitudes">
+      <td>{{ s.status }}</td>
+      <td>{{ s.method }}</td>
+      <td>{{ s.url }}</td>
+      <td>{{ s.duration }}</td>
+      <td>{{ s.timestamp | date:'shortTime' }}</td>
+      <td>{{ s.errorStatus ? s.errorStatus + (s.errorMessage ? ' - ' + s.errorMessage : '') : 'N/A' }}</td>
+    </tr>
+    <tr *ngIf="solicitudes.length === 0">
+      <td colspan="6" style="text-align: center;">No hay solicitudes registradas. Por favor, haz alguna llamada HTTP.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Histograma de Latencias</h2>
+<div *ngIf="histogramData">
+  <canvas 
+    baseChart 
+    [data]="histogramData" 
+    [options]="barChartOptions" 
+    [type]="'bar'">
+  <canvas id="histogram"></canvas>
